@@ -124,6 +124,20 @@ function countUp(el) {
 }
 $$('[data-count]').forEach(countUp);
 
+/* ---------- Photo lightbox ---------- */
+const lb = $('#lightbox');
+if (lb && lb.showModal) {
+  $$('.shot a').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    $('img', lb).src = a.dataset.full;
+    $('img', lb).alt = $('img', a).alt;
+    $('.lb-cap', lb).textContent = a.parentElement.querySelector('figcaption')?.textContent || '';
+    lb.showModal();
+  }));
+  $('.lb-close', lb).addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+}
+
 /* ---------- Tea filter ---------- */
 const chips = $$('.chip');
 chips.forEach((chip) => chip.addEventListener('click', () => {
