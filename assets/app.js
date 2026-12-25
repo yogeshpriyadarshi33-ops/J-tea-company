@@ -159,6 +159,7 @@ const form = $('#builder');
 if (form) {
   const qtyOut = $('#bQty');
   let qty = 1;
+  const unit = () => $('#bTea').selectedOptions[0].dataset.unit || 'kg';
   const setQty = (v) => {
     qty = Math.max(1, Math.min(500, v));
     qtyOut.textContent = qty;
@@ -174,14 +175,17 @@ if (form) {
     const name = $('#bName').value.trim();
     return [
       'Hello J Tea Company,',
-      `I would like ${qty} kg of ${tea}.`,
+      `I would like ${qty} ${unit() === 'packs' && qty === 1 ? 'pack' : unit()} of ${tea}.`,
       mode === 'delivery' ? 'Please deliver to my address (order above ₹2,000).' : 'I will pick it up from the shop.',
+      $('#bTea').selectedOptions[0].dataset.note || '',
       "Please share today's rate.",
       name ? `— ${name}` : '',
     ].filter(Boolean).join('\n');
   }
   function update() {
     $('#bPreview').textContent = message();
+    $('#bUnit').textContent = unit();
+    $$('.presets button').forEach((b) => { b.textContent = `${b.dataset.set} ${unit() === 'packs' && b.dataset.set === '1' ? 'pack' : unit()}`; });
     $('#deliveryHint').hidden = form.mode.value !== 'delivery';
   }
   form.addEventListener('input', update);

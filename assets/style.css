@@ -47,8 +47,8 @@ button,input,select{font:inherit;color:inherit}
 .site-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,backdrop-filter .35s}
 .site-header .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;transition:color .3s}
-.brand-mark{width:44px;height:44px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));transition:transform .5s var(--ease)}
-.brand:hover .brand-mark{transform:rotate(-10deg) scale(1.06)}
+.brand-mark{width:48px;height:48px;flex:none;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.28);transition:transform .5s var(--ease)}
+.brand:hover .brand-mark{transform:scale(1.06)}
 .brand b{font-family:var(--serif);font-size:1.4rem;line-height:1.1;display:block;letter-spacing:-.01em}
 .brand small{font-size:.74rem;opacity:.8;letter-spacing:.02em}
 .links{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -277,7 +277,7 @@ address b{display:block;color:var(--forest);font-size:1.05rem}
   .nav-cta span{display:none}
   .nav-cta{padding:12px}
   .site-header .nav{height:66px}
-  .brand-mark{width:38px;height:38px}
+  .brand-mark{width:42px;height:42px;border-radius:10px}
   .brand b{font-size:1.2rem}
   .hero-inner{padding:110px 0 80px}
   .hero-stats{grid-template-columns:1fr 1fr}
