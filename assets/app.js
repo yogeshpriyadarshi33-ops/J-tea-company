@@ -160,13 +160,14 @@ if (form) {
   const qtyOut = $('#bQty');
   let qty = 1;
   const unit = () => $('#bTea').selectedOptions[0].dataset.unit || 'kg';
+  // 500 g is the smallest order; above that the buttons move in whole kilos.
+  const nextQty = (d) => (qty === 0.5 ? (d > 0 ? 1 : 0.5) : qty + d);
+  const amount = () => (qty === 0.5 ? '500 g' : `${qty} ${unit() === 'packs' && qty === 1 ? 'pack' : unit()}`);
   const setQty = (v) => {
-    qty = Math.max(1, Math.min(500, v));
-    qtyOut.textContent = qty;
-    $$('.presets button').forEach((b) => b.classList.toggle('is-on', +b.dataset.set === qty));
+    qty = Math.max(0.5, Math.min(500, v));
     update();
   };
-  $$('.qty button').forEach((b) => b.addEventListener('click', () => setQty(qty + +b.dataset.step)));
+  $$('.qty button').forEach((b) => b.addEventListener('click', () => setQty(nextQty(+b.dataset.step))));
   $$('.presets button').forEach((b) => b.addEventListener('click', () => setQty(+b.dataset.set)));
 
   function message() {
@@ -175,7 +176,7 @@ if (form) {
     const name = $('#bName').value.trim();
     return [
       'Hello J Tea Company,',
-      `I would like ${qty} ${unit() === 'packs' && qty === 1 ? 'pack' : unit()} of ${tea}.`,
+      `I would like ${amount()} of ${tea}.`,
       mode === 'delivery' ? 'Please deliver to my address (order above ₹2,000).' : 'I will pick it up from the shop.',
       $('#bTea').selectedOptions[0].dataset.note || '',
       "Please share today's rate.",
@@ -183,9 +184,17 @@ if (form) {
     ].filter(Boolean).join('\n');
   }
   function update() {
+    const packs = unit() === 'packs';
+    if (packs) qty = Math.max(1, qty);
+    qtyOut.textContent = qty === 0.5 ? 500 : qty;
+    $('#bUnit').textContent = qty === 0.5 ? 'g' : unit();
     $('#bPreview').textContent = message();
-    $('#bUnit').textContent = unit();
-    $$('.presets button').forEach((b) => { b.textContent = `${b.dataset.set} ${unit() === 'packs' && b.dataset.set === '1' ? 'pack' : unit()}`; });
+    $$('.presets button').forEach((b) => {
+      const half = b.dataset.set === '0.5';
+      b.hidden = half && packs;
+      b.textContent = half ? '500 g' : `${b.dataset.set} ${packs && b.dataset.set === '1' ? 'pack' : unit()}`;
+      b.classList.toggle('is-on', +b.dataset.set === qty);
+    });
     $('#deliveryHint').hidden = form.mode.value !== 'delivery';
   }
   form.addEventListener('input', update);
